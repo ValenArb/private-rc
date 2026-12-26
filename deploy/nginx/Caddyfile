@@ -1,0 +1,8 @@
+# Only used with the "letsencrypt" profile.
+{$PRC_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:8080 {
+		header_up X-Real-IP {remote_host}
+		header_up -CF-Connecting-IP
+	}
+}
